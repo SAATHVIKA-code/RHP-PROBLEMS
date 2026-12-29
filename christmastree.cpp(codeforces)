@@ -1,0 +1,72 @@
+#include <bits/stdc++.h>
+using namespace std;
+long long factorial(int n){
+	if(n<0){
+		return 0;
+	}
+	if(n<=1){
+		return 1;
+	}
+	else{
+		return (n*factorial(n-1))%998244353;
+	}
+}
+void solve(){
+	int n;
+	cin>>n;
+	vector<int>boxes(n+1);
+	int sum=0;
+	for(int i=0;i<n+1;i++){
+		cin>>boxes[i];
+		sum+=boxes[i];
+	}
+	//first calculate sum,avg
+	int avg=sum/n;
+	//each person gets avg atleast
+	int extra=sum%n;
+	//now first extra's' will get +1 chance
+	//fix the persons seat
+	int fixctr=0;
+	for(int i=1;i<=n;i++){
+		if(boxes[i]>avg+1){
+			cout<<0<<endl;
+			return;
+		}
+		if(avg<boxes[i]){
+			fixctr++;
+		}
+	}
+	//now we fixed the seat for fixctr no of people
+	//now out of extra subtract fixctr
+	if(fixctr>extra){
+		cout<<0<<endl;
+		return;
+	}
+	int free=extra-fixctr;
+	//now try to arrange the seat of remaining peoople
+	//rem are n-fixctr people
+	int rem=n-fixctr;
+	//rem c free
+	long long ans=1;
+	for(int i=1;i<=free;i++){
+		ans=ans*(rem-i+1)/i;
+	}
+	ans=ans%998244353;
+	long long rough=(factorial(extra)*ans)%998244353;
+	long long arr=(rough*factorial(n-extra))%998244353;
+	cout<<arr<<endl;
+	
+	
+	
+	
+}
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    int tc;
+    cin>>tc;
+    while(tc--){
+    	solve();
+    }
+    return 0;
+}
